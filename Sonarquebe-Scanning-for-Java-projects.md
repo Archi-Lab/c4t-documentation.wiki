@@ -28,8 +28,9 @@ sonar.junit.reportsPath=target/surefire-reports
 sonar.java.coveragePlugin=jacoco
 sonar.jacoco.reportPath=target/jacoco.exec
 ```
-2. use the code scanner plugin of jenkins with in the pipeline definition
+2. Use the code scanner plugin of jenkins with in the pipeline definition. The results of the analysis will be published on the server. When creating a new project, a default ruleset would be used to evaluate the analysis. After the first run, you could change the default ruleset and use a specific one.
 ```groovy
+ // This stage executes the source code scanning and send the results to the server.
  stage('Quality Check') {
             sh 'mvn -B -s settings.xml checkstyle:checkstyle'
             jacoco()
@@ -38,7 +39,7 @@ sonar.jacoco.reportPath=target/jacoco.exec
                     org.sonarsource.scanner.maven:sonar-maven-plugin:3.6.0.1398:sonar'
             }
         }
-
+        // This stage waits for the result of the quality scan.
         stage("Quality Gate") {
             timeout(time: 1, unit: "MINUTES") {
                 def qg = waitForQualityGate()
