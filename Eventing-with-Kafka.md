@@ -4,31 +4,32 @@ In order to be able to send and receive events, kafka has to be configured corre
 ## Configure Kafka
 In a first step the kafka host has to be configured in the "application.yml" files. If the application is started within an IDE the host will be configured as follows:
 
-``
+```yml
 spring
     kafka:
         bootstrap-servers: localhost:9090
-``
+```
 
 If the application is started within a docker environment the host will be adressed with its alias:
 
-``
+```yml
 spring
     kafka:
         bootstrap-servers: kafka-1:9092
-``
+```
+
 At last a group id needs to be configured for the event consumers. Each group of consumers have to get the same group id:
 
-``
+```yml
 spring
     kafka:
         group-id: "shop-demo"
-``
+```
 
 ## Consumer / Producer Configuration
 In order to use event consumers a consumer configuration is needed:
 
-``
+```java
 @EnableKafka
 @Configuration
 public class KafkaConsumerConfiguration {
@@ -71,10 +72,11 @@ public class KafkaConsumerConfiguration {
         return factory;
     }
 }
-``
+```
 
-In order to use event procucers a producer configuration is needed:
-``
+In order to use event producers a producer configuration is needed:
+
+```java
 @Configuration
 public class KafkaProducerConfiguration {
 
@@ -109,13 +111,13 @@ public class KafkaProducerConfiguration {
     return props;
   }
 }
-``
+```
 
 ## Event Consumer
 The "KafkaListener" Annotation allows a method to be used as a listener for events. A topic and a group id have to be given in order for kafka to map the events.
 The class "ObjectMapper" can be used to deserialize the message which was delivered by kafka. In this example kafka delivers an event of the type "Event":
 
-``
+```java
 @Component
 public class EventConsumer {
 
@@ -134,12 +136,12 @@ public class EventConsumer {
     System.out.println(event);
   }
 }
-``
+```
 
 ## Event Producer
 To send an event the class "Kafka template" is used. The "ObjectMapper" can be used once again to serialize the Event. For feedback regarding the event which has been sent a callback is defined to determine wheather the event was successfully sent:
 
-``
+```java
 @Component
 public class KafkaMessageProducer {
 
@@ -178,4 +180,4 @@ public class KafkaMessageProducer {
     });
   }
 }
-``
+```
