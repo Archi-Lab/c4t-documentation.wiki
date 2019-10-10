@@ -37,12 +37,23 @@ char ch; int number; ... ch = 'A'; number = 100;
 
 1. Variables naming cannot contain white spaces, for example: int num ber = 100;
    is invalid because the variable name has space in it.
-2. Variable name can begin with special characters such as \$ and \_
+2. Variable name can begin with special characters such as \$ and \_ but should be avoided
 3. As per the java coding standards the variable name should begin with a lower
    case letter, for example int number; For lengthy variables names that has
    more than one words do it like this: int smallNumber; int bigNumber; (start
    the second word with capital letter).
 4. Variable names are case sensitive in Java.
+
+## Types of variables
+The Java programming language defines the following kinds of variables:
+
+- Instance Variables (Non-Static Fields): Used to store states of objects.
+
+- Class Variables (Static Fields): A class variable is any field declared with the static modifier. this tells the compiler that there is exactly one copy of this variable in existence.
+
+- Local Variables: Similar to how an object stores its state in fields, a method will often store its temporary state in local variables. As such, local variables are only visible to the methods in which they are declared. they are not accessible from the rest of the class.
+
+- Parameters: Variables which are given to methods as an input.
 
 ## Data types
 
@@ -115,4 +126,5 @@ String str = "BeginnersBook";
 Source: 
 - https://beginnersbook.com/2017/08/variables-in-java/ 
 - https://beginnersbook.com/2017/08/data-types-in-java/
+- https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html
 - http://cs-fundamentals.com/java-programming/java-primitive-data-types.php
