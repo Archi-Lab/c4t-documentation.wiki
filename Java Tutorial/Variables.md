@@ -27,12 +27,6 @@ them, like this:
 char ch = 'A'; int number = 100; 
 ```
 
-or we can do it like this:
-
-```java
-char ch; int number; ... ch = 'A'; number = 100; 
-```
-
 ## Variables naming convention in Java
 
 1. Variables naming cannot contain white spaces, for example: int num ber = 100;
